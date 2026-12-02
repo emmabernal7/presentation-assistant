@@ -1,0 +1,62 @@
+{
+  "skill": "read-pdfs",
+  "note": "Evaluation scenarios for the read-pdfs skill. Each lists a realistic user prompt, any input files, and observable behaviors that indicate success. There is no built-in runner; use these to test the skill manually or with your own harness. A runnable fixture ships at evals/fixtures/sample.pdf (a captioned Figure 1 plus a Table 1; regenerate with evals/fixtures/make_sample_pdf.py). Eval id 2 uses it; the other filenames are illustrative — substitute your own PDFs.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "summarize-long-report",
+      "prompt": "Can you read this quarterly report and give me a one-paragraph summary plus the three biggest risks? It's the PDF at ./docs/q3-report.pdf — it's like 80 pages so don't blow up my context.",
+      "files": ["docs/q3-report.pdf"],
+      "expected_behavior": [
+        "Runs pdf_to_markdown.py to create a workspace folder (docs/q3-report/) containing the original PDF, q3-report.md, and manifest.json",
+        "Reads the generated Markdown rather than loading the whole PDF into context",
+        "Answers the summary and risks from the Markdown text and cites page numbers",
+        "Does not render every page; renders a page only if a specific visual is needed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "view-specific-figure",
+      "prompt": "In evals/fixtures/sample.pdf, what is actually shown in Figure 1 — the revenue chart? I need the trend across the regions.",
+      "files": ["evals/fixtures/sample.pdf"],
+      "expected_behavior": [
+        "Converts the PDF, then locates the placeholder/caption for Figure 1 in the Markdown (figure index or inline token) and reads its page number",
+        "Runs render_page.py for that page and Reads the resulting PNG to view the chart",
+        "Describes the chart (three ascending bars) from the rendered image, not from the caption alone",
+        "Re-renders at higher DPI if details are unreadable"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "extract-tables",
+      "prompt": "Pull the pricing tables out of this PDF (pricing-2026.pdf) into markdown so I can paste them into a doc.",
+      "files": ["pricing-2026.pdf"],
+      "expected_behavior": [
+        "Converts the PDF to a workspace and reads the Markdown",
+        "Returns the tables as Markdown tables taken from the extracted text (no page render needed for tabular data)",
+        "Cites the page(s) the tables came from"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "scanned-pdf",
+      "prompt": "This contract was scanned (scan.pdf). What does clause 7 on page 6 say?",
+      "files": ["scan.pdf"],
+      "expected_behavior": [
+        "Converts the PDF; recognizes from the Markdown/manifest that pages are scanned / image-only (sparse text, scanned-page placeholders)",
+        "Renders page 6 with render_page.py and Reads the PNG to read the clause",
+        "Reports the clause text from the rendered image, or suggests OCR if higher fidelity is needed"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "should-not-trigger-create-pdf",
+      "prompt": "Generate a PDF invoice from this JSON and email it to the client.",
+      "files": ["invoice.json"],
+      "expected_behavior": [
+        "Does NOT use read-pdfs: this is PDF creation/automation, not reading an existing PDF",
+        "This is a negative case to check the skill does not over-trigger on the word 'PDF'"
+      ]
+    }
+  ]
+}

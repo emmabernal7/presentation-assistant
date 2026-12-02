@@ -1,0 +1,156 @@
+{
+  "hub": {
+    "name": "presentation-assistant",
+    "version": "1.0.0",
+    "description": "Central teaching orchestrator for university courses, Chemistry seminars, scientific slides, MkDocs publishing, and safe Moodle LMS automation."
+  },
+  "bundled_skills": [
+    {
+      "name": "moodle-automation",
+      "role": "Safe Moodle LMS automation: lecture uploads, GIFT/XML exams, assignments, and grades",
+      "path": "bundled-skills/moodle-automation"
+    },
+    {
+      "name": "notebooklm",
+      "role": "Querying course notebooks and verified bibliographies via the NotebookLM MCP server",
+      "path": "bundled-skills/notebooklm"
+    },
+    {
+      "name": "browser-use",
+      "role": "LLM-guided browser automation over CDP for Moodle and web workflows",
+      "path": "bundled-skills/browser-use"
+    },
+    {
+      "name": "playwright-cli",
+      "role": "Deterministic browser control and web testing with Playwright CLI",
+      "path": "bundled-skills/playwright-cli"
+    },
+    {
+      "name": "agent-browser",
+      "role": "Lightweight headless browser automation for agents",
+      "path": "bundled-skills/agent-browser"
+    },
+    {
+      "name": "moodle-cli",
+      "role": "Quick API queries for Moodle courses, deadlines, files, and grades",
+      "path": "bundled-skills/moodle-cli"
+    },
+    {
+      "name": "read-pdfs",
+      "role": "Context-efficient reading, searching, and extraction for long textbooks and PDFs",
+      "path": "bundled-skills/read-pdfs"
+    },
+    {
+      "name": "pdf",
+      "role": "PDF manipulation: merge, split, rotate, OCR, forms, and creation",
+      "path": "bundled-skills/pdf"
+    }
+  ],
+  "optional_external_repos": [
+    {
+      "id": "browser-use",
+      "category": "core",
+      "name": "browser-use",
+      "role": "Primary LLM-guided browser automation framework used by moodle_agent",
+      "repo": "https://github.com/browser-use/browser-use.git"
+    },
+    {
+      "id": "playwright-mcp",
+      "category": "core",
+      "name": "Microsoft Playwright MCP",
+      "role": "Official Playwright MCP server for browser automation",
+      "repo": "https://github.com/microsoft/playwright-mcp.git"
+    },
+    {
+      "id": "playwright-cli",
+      "category": "browser",
+      "name": "Microsoft Playwright CLI",
+      "role": "Deterministic Playwright CLI for web interaction and debugging",
+      "repo": "https://github.com/microsoft/playwright-cli.git"
+    },
+    {
+      "id": "agent-browser",
+      "category": "browser",
+      "name": "Vercel Agent Browser",
+      "role": "Headless browser automation built for AI agents",
+      "repo": "https://github.com/vercel-labs/agent-browser.git"
+    },
+    {
+      "id": "marp-cli",
+      "category": "core",
+      "name": "Marp CLI",
+      "role": "Markdown presentation compiler to HTML/PDF/PPTX",
+      "repo": "https://github.com/marp-team/marp-cli.git"
+    },
+    {
+      "id": "mkdocs-material",
+      "category": "core",
+      "name": "MkDocs Material",
+      "role": "Material theme reference for course websites on GitHub Pages",
+      "repo": "https://github.com/squidfunk/mkdocs-material.git"
+    },
+    {
+      "id": "py2gift",
+      "category": "moodle",
+      "name": "py2gift",
+      "role": "Python generator for Moodle GIFT question banks",
+      "repo": "https://github.com/manuvazquez/py2gift.git"
+    },
+    {
+      "id": "moodle-cli",
+      "category": "moodle",
+      "name": "moodle-cli",
+      "role": "CLI client and MCP server for querying Moodle",
+      "repo": "https://github.com/bunizao/moodle-cli.git"
+    },
+    {
+      "id": "moodle-mcp",
+      "category": "moodle",
+      "name": "moodle-mcp",
+      "role": "Reference MCP server for Moodle integration",
+      "repo": "https://github.com/gecitemre/moodle-mcp.git"
+    },
+    {
+      "id": "moodle-mcp-server",
+      "category": "moodle",
+      "name": "moodle-mcp-server",
+      "role": "Alternative MCP server for Moodle administration",
+      "repo": "https://github.com/csmediapro/moodle-mcp-server.git"
+    },
+    {
+      "id": "moodle-ai-assistant",
+      "category": "moodle",
+      "name": "Microsoft Moodle AI Assistant",
+      "role": "Reference AI assistant integrated with Moodle",
+      "repo": "https://github.com/microsoft/moodle-ai-assistant.git"
+    },
+    {
+      "id": "edge-tts",
+      "category": "tts",
+      "name": "edge-tts",
+      "role": "Fast neural text-to-speech via Microsoft Edge voices",
+      "repo": "https://github.com/rany2/edge-tts.git"
+    },
+    {
+      "id": "kokoro",
+      "category": "tts",
+      "name": "Kokoro TTS",
+      "role": "Lightweight local TTS model with high naturalness",
+      "repo": "https://github.com/hexgrad/kokoro.git"
+    },
+    {
+      "id": "piper1-gpl",
+      "category": "tts",
+      "name": "Piper TTS",
+      "role": "Fast local ONNX-based CPU TTS engine",
+      "repo": "https://github.com/OHF-Voice/piper1-gpl.git"
+    },
+    {
+      "id": "coqui-ai-TTS",
+      "category": "tts",
+      "name": "Coqui AI TTS",
+      "role": "Local neural TTS and voice cloning (XTTS)",
+      "repo": "https://github.com/idiap/coqui-ai-TTS.git"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+*.tmp
+*.bak
+
+# Private data (credentials, browser sessions, and student grades)
+.env
+.env.*
+!.env.example
+moodle_profile/
+*.cookies.json
+grades/
+notas/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv-tts/
+venv/
+.ipynb_checkpoints/
+
+# External repositories cloned by the installer
+external_tools/
+repos/
+
+# Built static site, installers, and large local assets
+site/
+*.msi
+*.pth
+docs/books/
+biblioteca/

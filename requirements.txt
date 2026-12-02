@@ -1,0 +1,19 @@
+# Core dependencies for Presentation Assistant (Chemistry Teaching + MkDocs + Moodle)
+python-dotenv>=1.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+matplotlib>=3.8.0
+python-pptx>=1.0.0
+rdkit>=2024.3.1
+
+# Course website (GitHub Pages)
+mkdocs-material>=9.5.0
+pymdown-extensions>=10.7
+
+# Moodle LMS automation & MCP server
+browser-use>=0.1.0
+mcp>=1.2.0
+httpx>=0.27.0
+
+# Lightweight TTS narration (optional)
+edge-tts>=6.1.0

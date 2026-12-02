@@ -1,0 +1,9 @@
+# read-pdfs skill dependencies
+#   pip install -r requirements.txt
+#
+# pymupdf4llm produces structured Markdown (headings, tables, reading order) and
+# pulls in pymupdf as its engine. pymupdf is listed explicitly because the
+# scripts import it directly and fall back to plain-text extraction if
+# pymupdf4llm is absent.
+pymupdf>=1.24.3
+pymupdf4llm>=0.0.17
